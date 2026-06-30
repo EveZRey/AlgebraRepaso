@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Determinantes, Diagonalización y Ortonormalización</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <h1>Álgebra Lineal</h1>
+      <nav>
+        <a href="index.html">⬅ Regresar al Temario Principal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Cálculo del Determinante (Método de Gauss)</h2>
+        <p>
+          En lugar de expansión por cofactores, utilizamos la eliminación
+          gaussiana para llevar la matriz cuadrada \( A \) a una matriz
+          triangular superior \( U \). El determinante de una matriz triangular
+          es simplemente el producto de los elementos de su diagonal principal.
+        </p>
+
+        <div class="demostracion">
+          <h3>Efecto de las Operaciones por Renglón en el Determinante:</h3>
+          <p>
+            Al aplicar operaciones elementales, el valor del determinante
+            original sufre modificaciones que debemos registrar:
+          </p>
+          <p>
+            <strong
+              >1. Intercambio de Renglones (\( R_i \leftrightarrow R_j
+              \)):</strong
+            >
+            Cambia el signo del determinante.
+          </p>
+          <p class="math-block">
+            \[ \det(A_{\text{nueva}}) = -\det(A_{\text{original}}) \]
+          </p>
+          <p>
+            <strong
+              >2. Factorizar un Escalar de un Renglón (\( R_i \rightarrow \alpha
+              R_i \)):</strong
+            >
+            Si factorizamos un escalar \( \alpha \) de un renglón (para hacer un
+            pivote igual a 1), el determinante se multiplica por ese escalar.
+          </p>
+          <p class="math-block">
+            \[ \det(A_{\text{nueva}}) = \alpha \cdot \det(A_{\text{original}})
+            \]
+          </p>
+          <p>
+            <strong
+              >3. Suma de un Múltiplo de un Renglón a Otro (\( R_i \rightarrow
+              R_i + \alpha R_j \)):</strong
+            >
+            Esta operación <strong>no</strong> altera el valor del determinante.
+          </p>
+          <p class="math-block">
+            \[ \det(A_{\text{nueva}}) = \det(A_{\text{original}}) \]
+          </p>
+        </div>
+
+        <div class="demostracion">
+          <h3>Cálculo Final:</h3>
+          <p>
+            Si reducimos \( A \) a la matriz triangular superior \( U \)
+            realizando \( k \) intercambios de renglones y factorizando los
+            escalares \( \alpha_1, \alpha_2, \dots, \alpha_m \), el determinante
+            se calcula como:
+          </p>
+          <p class="math-block">
+            \[ \det(A) = (-1)^k (\alpha_1 \alpha_2 \cdots \alpha_m)
+            \prod_{i=1}^{n} u_{ii} \]
+          </p>
+          <p>
+            Donde \( \prod u_{ii} = u_{11} \cdot u_{22} \cdots u_{nn} \) es el
+            producto de los elementos en la diagonal principal de \( U \).
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Algoritmo de Diagonalización</h2>
+        <p>
+          Dada una matriz \( A \), buscamos una matriz diagonal \( D \) y una
+          matriz invertible \( P \) tales que \( A = PDP^{-1} \).
+        </p>
+
+        <div class="demostracion">
+          <h3>Paso 1: Polinomio Característico</h3>
+          <p>
+            Encontramos los eigenvalores \( \lambda_i \) resolviendo: \( \det(A
+            - \lambda I) = 0 \). (Aquí aplicamos el método de Gauss al
+            determinante matricial).
+          </p>
+
+          <h3>Paso 2: Eigenvectores (Espacios Propios)</h3>
+          <p>
+            Para cada \( \lambda_i \), resolvemos el sistema homogéneo para
+            hallar el vector \( \vec{v} \):
+          </p>
+          <p class="math-block">\[ (A - \lambda_i I)\vec{v} = \vec{0} \]</p>
+          <p>
+            Los vectores hallados \( \{\vec{v}_1, \vec{v}_2, \dots, \vec{v}_n\}
+            \) deben ser linealmente independientes.
+          </p>
+
+          <h3>Paso 3: Construcción de \( P \) y \( D \)</h3>
+          <p>
+            La matriz \( P \) se forma colocando los eigenvectores como
+            columnas. La matriz \( D \) contiene los eigenvalores
+            correspondientes en la diagonal principal.
+          </p>
+          <p class="math-block">
+            \[ P = \begin{bmatrix} \vert & \vert & & \vert \\ \vec{v}_1 &
+            \vec{v}_2 & \cdots & \vec{v}_n \\ \vert & \vert & & \vert
+            \end{bmatrix}, \quad D = \begin{bmatrix} \lambda_1 & 0 & \cdots & 0
+            \\ 0 & \lambda_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots
+            \\ 0 & 0 & \cdots & \lambda_n \end{bmatrix} \]
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Proceso de Ortonormalización de Gram-Schmidt</h2>
+        <p>
+          Dada una base de vectores linealmente independientes \( \mathcal{B} =
+          \{\vec{v}_1, \vec{v}_2, \dots, \vec{v}_n\} \), podemos construir una
+          base ortogonal \( \mathcal{B}' = \{\vec{u}_1, \vec{u}_2, \dots,
+          \vec{u}_n\} \) usando proyecciones.
+        </p>
+
+        <div class="demostracion">
+          <h3>Construcción de la Base Ortogonal:</h3>
+          <p class="math-block">\[ \vec{u}_1 = \vec{v}_1 \]</p>
+          <p class="math-block">
+            \[ \vec{u}_2 = \vec{v}_2 - \frac{\langle \vec{v}_2, \vec{u}_1
+            \rangle}{\langle \vec{u}_1, \vec{u}_1 \rangle} \vec{u}_1 \]
+          </p>
+          <p class="math-block">
+            \[ \vec{u}_k = \vec{v}_k - \sum_{i=1}^{k-1} \frac{\langle \vec{v}_k,
+            \vec{u}_i \rangle}{\langle \vec{u}_i, \vec{u}_i \rangle} \vec{u}_i
+            \]
+          </p>
+
+          <h3>Normalización (Base Ortonormal):</h3>
+          <p>
+            Para obtener vectores de magnitud 1, dividimos cada vector entre su
+            norma \( \| \vec{u}_i \| = \sqrt{\langle \vec{u}_i, \vec{u}_i
+            \rangle} \):
+          </p>
+          <p class="math-block">
+            \[ \vec{q}_i = \frac{1}{\| \vec{u}_i \|} \vec{u}_i \]
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica Interactiva - Álgebra Lineal</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+    <style>
+      /* Estilos específicos para la zona de práctica */
+      .controls-panel {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      select,
+      .input-math {
+        background-color: #252525;
+        color: #fff;
+        border: 1px solid var(--accent);
+        padding: 0.7rem;
+        border-radius: 4px;
+        font-size: 1rem;
+        outline: none;
+      }
+      .matrix-input-grid {
+        display: grid;
+        gap: 5px;
+        margin: 15px auto;
+        justify-content: center;
+      }
+      .matrix-cell {
+        width: 50px;
+        height: 40px;
+        text-align: center;
+        background-color: #1a1a1a;
+        color: #fff;
+        border: 1px solid #555;
+        border-radius: 4px;
+      }
+      .matrix-cell:focus {
+        border-color: var(--accent);
+      }
+      #feedback-area {
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        text-align: center;
+      }
+      .correct {
+        color: #4caf50;
+      }
+      .incorrect {
+        color: #f44336;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Álgebra Lineal - Simulador</h1>
+      <nav>
+        <a href="index.html">⬅ Regresar al Temario Principal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Generador de Problemas</h2>
+        <p>
+          Selecciona el tamaño de la matriz. El sistema te pedirá calcular
+          propiedades específicas basadas en la dimensión.
+        </p>
+        <div class="controls-panel">
+          <button id="btn-generate">Generar Problema Aleatorio</button>
+        </div>
+
+        <div id="display-area" style="display: none">
+          <div class="demostracion">
+            <h3>Matriz Generada \( A \):</h3>
+            <div id="matrix-display" class="math-block"></div>
+          </div>
+
+          <div class="demostracion">
+            <h3 id="problem-title" style="color: var(--accent)">Problema:</h3>
+            <p id="problem-statement"></p>
+
+            <!-- Aquí se inyectarán dinámicamente los inputs (números o cuadrículas) -->
+            <div id="input-area"></div>
+
+            <div class="controls-panel" style="margin-top: 20px">
+              <button id="btn-verify">Verificar Respuesta</button>
+            </div>
+            <div id="feedback-area"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="practica.js"></script>
+  </body>
+</html>

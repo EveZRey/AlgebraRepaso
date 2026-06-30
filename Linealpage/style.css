@@ -1,0 +1,290 @@
+:root {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-main: #e0e0e0;
+  --accent: #bb86fc;
+  --accent-hover: #9965f4;
+  --inner-box: #2a2a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* FIX: Desplazamiento fluido y margen superior para que el menú fijo no tape los títulos */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding-bottom: 50px;
+}
+
+header {
+  background-color: #050505;
+  padding: 1.5rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--accent);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+main {
+  max-width: 850px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  color: #cccccc;
+}
+
+strong {
+  color: #fff;
+}
+
+.demostracion {
+  background-color: var(--inner-box);
+  padding: 1.5rem;
+  border-left: 4px solid var(--accent);
+  margin-top: 1.5rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.demostracion h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.math-block {
+  text-align: center;
+  margin: 1.2rem 0;
+  font-size: 1.1rem;
+  overflow-x: auto; /* Evita que ecuaciones largas rompan el diseño en celulares */
+}
+
+/* --- ESTILOS DE FLASHCARDS (Puro CSS 3D, Sin Canvas) --- */
+.flashcard-container {
+  perspective: 1000px;
+  width: 100%;
+  height: 220px;
+  margin: 2rem 0;
+}
+
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-in-out;
+  cursor: pointer;
+}
+
+/* Clase activa manejada por JS */
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 1.15rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.front {
+  background-color: #252525;
+  border: 2px solid var(--accent);
+  color: #fff;
+}
+
+.back {
+  background-color: #2e1f3c;
+  border: 2px solid #a873e6;
+  color: #f0e6ff;
+  transform: rotateY(180deg);
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+button {
+  background-color: var(--accent);
+  color: #121212;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+  flex: 1;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Diseño responsivo básico */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .card {
+    padding: 1.2rem;
+  }
+  .front,
+  .back {
+    font-size: 1rem;
+  }
+  button {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+/* --- ESTILOS DEL MODAL (ANUNCIO FLOTANTE) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65); /* Fondo oscuro semi-transparente */
+  backdrop-filter: blur(8px); /* Efecto de desenfoque en todo lo de atrás */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Asegura que esté por encima de absolutamente todo */
+  opacity: 1;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+/* Clase para ocultar el modal con una animación suave */
+.modal-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 2.5rem;
+  max-width: 450px;
+  text-align: center;
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(187, 134, 252, 0.15);
+  transform: translateY(0) scale(1);
+  transition: transform 0.4s ease;
+}
+
+.modal-overlay.hidden .modal-content {
+  transform: translateY(-20px) scale(0.95);
+}
+
+.modal-content h2 {
+  color: var(--text-main);
+  border-bottom: none;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+.modal-content p {
+  margin-bottom: 1rem;
+  color: #cccccc;
+  font-size: 1.05rem;
+}
+
+.discord-tag {
+  background-color: #121212;
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  font-size: 1.2rem;
+  color: var(--accent);
+  border: 1px dashed var(--accent);
+  display: inline-block;
+}
+
+#btn-close-modal {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
