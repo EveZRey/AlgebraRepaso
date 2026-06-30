@@ -1,0 +1,338 @@
+:root {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-main: #e0e0e0;
+  --accent: #bb86fc;
+  --accent-hover: #9965f4;
+  --inner-box: #2a2a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding-bottom: 50px;
+  overflow-x: hidden;
+}
+
+header {
+  background-color: #050505;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--accent);
+}
+
+header h1 {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  margin-bottom: 0.8rem;
+  color: #fff;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition:
+    color 0.3s,
+    transform 0.2s;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  color: #fff;
+  background-color: rgba(187, 134, 252, 0.1);
+}
+
+main {
+  width: 95%;
+  max-width: 850px;
+  margin: 2rem auto;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  color: #cccccc;
+}
+
+strong {
+  color: #fff;
+}
+
+.demostracion {
+  background-color: var(--inner-box);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-left: 4px solid var(--accent);
+  margin-top: 1.5rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.demostracion h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.math-block {
+  text-align: center;
+  margin: 1.2rem 0;
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+.math-block::-webkit-scrollbar {
+  height: 6px;
+}
+.math-block::-webkit-scrollbar-thumb {
+  background-color: #555;
+  border-radius: 4px;
+}
+.math-block::-webkit-scrollbar-track {
+  background-color: #1e1e1e;
+}
+
+.flashcard-container {
+  perspective: 1000px;
+  width: 100%;
+  height: 250px;
+  margin: 1.5rem 0;
+}
+
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  cursor: pointer;
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.front {
+  background-color: #252525;
+  border: 2px solid var(--accent);
+  color: #fff;
+}
+
+.back {
+  background-color: #2e1f3c;
+  border: 2px solid #a873e6;
+  color: #f0e6ff;
+  transform: rotateY(180deg);
+}
+
+.controls,
+.controls-panel {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+button {
+  background-color: var(--accent);
+  color: #121212;
+  border: none;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+  flex: 1;
+  min-width: 120px;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+  opacity: 1;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.modal-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 2.5rem 1.5rem 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(187, 134, 252, 0.15);
+  transform: translateY(0) scale(1);
+  transition: transform 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal-overlay.hidden .modal-content {
+  transform: translateY(-20px) scale(0.95);
+}
+
+.modal-img-container {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  border: 1px solid #333;
+}
+
+.modal-img-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.modal-content h2 {
+  color: var(--text-main);
+  border-bottom: none;
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+.modal-content p {
+  font-size: 0.95rem;
+  color: #aaa;
+  margin-bottom: 1.5rem;
+}
+
+#btn-close-modal {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  margin-top: auto;
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  nav a {
+    flex: 1 1 40%;
+    text-align: center;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+  }
+
+  main {
+    margin: 1rem auto;
+  }
+
+  .card {
+    margin-bottom: 1.2rem;
+  }
+
+  .controls,
+  .controls-panel {
+    flex-direction: column;
+  }
+  button {
+    width: 100%;
+  }
+
+  .matrix-input-grid {
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)) !important;
+    gap: 2px;
+  }
+  .matrix-cell {
+    width: 100% !important;
+    height: 35px;
+    font-size: 0.9rem;
+  }
+}

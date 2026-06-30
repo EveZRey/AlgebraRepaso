@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejemplos: Operaciones con Matrices</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <h1>Álgebra Lineal</h1>
+      <nav>
+        <a href="index.html">⬅ Regresar al Temario Principal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Operaciones Básicas con Matrices</h2>
+        <p>
+          Sean las matrices \( A, B \) con entradas en el campo \( \mathbb{R}
+          \). A continuación se presentan las definiciones formales y sus
+          respectivas representaciones algebraicas.
+        </p>
+
+        <div class="demostracion">
+          <h3>1. Suma de Matrices</h3>
+          <p>
+            Para que la suma esté definida, ambas matrices deben pertenecer al
+            mismo espacio \( M_{m \times n} \). La suma se realiza entrada por
+            entrada.
+          </p>
+          <p class="math-block">
+            \[ [A + B]_{ij} = [A]_{ij} + [B]_{ij} = a_{ij} + b_{ij} \]
+          </p>
+          <p><strong>Ejemplo:</strong></p>
+          <p class="math-block">
+            \[ \begin{bmatrix} \alpha_1 & \alpha_2 \\ \alpha_3 & \alpha_4
+            \end{bmatrix} + \begin{bmatrix} \beta_1 & \beta_2 \\ \beta_3 &
+            \beta_4 \end{bmatrix} = \begin{bmatrix} \alpha_1 + \beta_1 &
+            \alpha_2 + \beta_2 \\ \alpha_3 + \beta_3 & \alpha_4 + \beta_4
+            \end{bmatrix} \]
+          </p>
+        </div>
+
+        <div class="demostracion">
+          <h3>
+            2. Multiplicación de Matrices (Producto Punto de Renglón por
+            Columna)
+          </h3>
+          <p>
+            Para multiplicar \( A \in M_{m \times p} \) y \( B \in M_{p \times
+            n} \), el número de columnas de \( A \) debe coincidir con el número
+            de renglones de \( B \). El elemento de la matriz resultante \( C
+            \in M_{m \times n} \) se define mediante la sumatoria:
+          </p>
+          <p class="math-block">\[ c_{ij} = \sum_{k=1}^{p} a_{ik}b_{kj} \]</p>
+        </div>
+
+        <div class="demostracion">
+          <h3>3. Matriz Transpuesta \( A^T \)</h3>
+          <p>
+            Si \( A \in M_{m \times n} \), su transpuesta \( A^T \in M_{n \times
+            m} \) se obtiene intercambiando renglones por columnas, tal que la
+            entrada \( ij \) de \( A \) se convierte en la entrada \( ji \) de
+            \( A^T \).
+          </p>
+          <p class="math-block">\[ [A^T]_{ij} = [A]_{ji} \]</p>
+        </div>
+
+        <div class="demostracion">
+          <h3>4. Matriz Inversa \( A^{-1} \)</h3>
+          <p>
+            Para una matriz cuadrada \( A \in M_{n \times n} \), si su
+            determinante es distinto de cero (\( \det(A) \neq 0 \)), entonces es
+            no singular y existe una matriz \( A^{-1} \) tal que:
+          </p>
+          <p class="math-block">\[ A \cdot A^{-1} = A^{-1} \cdot A = I_n \]</p>
+          <p>
+            Donde \( I_n \) es la matriz identidad de dimensión \( n \). Para
+            matrices \( 2 \times 2 \), la fórmula directa se expresa como:
+          </p>
+          <p class="math-block">
+            \[ A^{-1} = \frac{1}{\det(A)} \begin{bmatrix} a_{22} & -a_{12} \\
+            -a_{21} & a_{11} \end{bmatrix} \]
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejemplos: Operaciones de Gauss-Jordan</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <h1>Álgebra Lineal</h1>
+      <nav>
+        <a href="index.html">⬅ Regresar al Temario Principal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Operaciones Elementales por Renglón</h2>
+        <p>
+          El algoritmo de Gauss-Jordan consiste en aplicar una secuencia finita
+          de transformaciones elementales sobre los renglones (\( R_i \)) de una
+          matriz aumentada para llevarla a su
+          <strong>forma escalonada reducida por renglones</strong>. Solo existen
+          tres operaciones algebraicamente válidas que preservan el conjunto
+          solución del sistema.
+        </p>
+
+        <div class="demostracion">
+          <h3>1. Intercambio de Renglones</h3>
+          <p>
+            Podemos permutar la posición de dos ecuaciones en el sistema. Se
+            denota intercambiando el renglón \( i \) con el renglón \( j \).
+          </p>
+          <p class="math-block">\[ R_i \leftrightarrow R_j \]</p>
+          <p><strong>Ejemplo:</strong> \( R_1 \leftrightarrow R_2 \)</p>
+          <p class="math-block">
+            \[ \begin{bmatrix} 0 & 2 & \alpha \\ 1 & -1 & \beta \end{bmatrix}
+            \xrightarrow{R_1 \leftrightarrow R_2} \begin{bmatrix} 1 & -1 & \beta
+            \\ 0 & 2 & \alpha \end{bmatrix} \]
+          </p>
+        </div>
+
+        <div class="demostracion">
+          <h3>2. Multiplicación de un Renglón por un Escalar</h3>
+          <p>
+            Consiste en multiplicar todos los elementos de un renglón \( i \)
+            por una constante escalar \( \alpha \) distinta de cero (\( \alpha
+            \neq 0, \alpha \in \mathbb{R} \)). Se utiliza frecuentemente para
+            generar "pivotes" de valor 1.
+          </p>
+          <p class="math-block">\[ R_i \rightarrow \alpha R_i \]</p>
+          <p><strong>Ejemplo:</strong> \( R_2 \rightarrow \frac{1}{2} R_2 \)</p>
+          <p class="math-block">
+            \[ \begin{bmatrix} 1 & -1 & \beta \\ 0 & 2 & \alpha \end{bmatrix}
+            \xrightarrow{R_2 \rightarrow \frac{1}{2}R_2} \begin{bmatrix} 1 & -1
+            & \beta \\ 0 & 1 & \frac{\alpha}{2} \end{bmatrix} \]
+          </p>
+        </div>
+
+        <div class="demostracion">
+          <h3>3. Suma de un Múltiplo Escalar de un Renglón a Otro</h3>
+          <p>
+            Es la operación más importante para "hacer ceros" por encima o por
+            debajo de los pivotes. Sustituimos un renglón \( i \) por la suma de
+            sí mismo más un múltiplo escalar \( \alpha \) de otro renglón \( j
+            \).
+          </p>
+          <p class="math-block">\[ R_i \rightarrow R_i + \alpha R_j \]</p>
+          <p>
+            <strong>Ejemplo:</strong> Hacer un cero en el renglón 1 utilizando
+            el pivote del renglón 2 (\( R_1 \rightarrow R_1 + (1)R_2 \)):
+          </p>
+          <p class="math-block">
+            \[ \begin{bmatrix} 1 & -1 & \beta \\ 0 & 1 & \frac{\alpha}{2}
+            \end{bmatrix} \xrightarrow{R_1 \rightarrow R_1 + 1R_2}
+            \begin{bmatrix} 1 & 0 & \beta + \frac{\alpha}{2} \\ 0 & 1 &
+            \frac{\alpha}{2} \end{bmatrix} \]
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

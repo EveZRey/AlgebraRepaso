@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transformaciones Lineales y Cambio de Base</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <h1>Álgebra Lineal</h1>
+      <nav>
+        <a href="index.html">⬅ Regresar al Temario Principal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Ejemplo de Transformación Lineal</h2>
+        <p>
+          Sea una transformación \( T: \mathbb{R}^2 \to \mathbb{R}^2 \) definida
+          algebraicamente mediante escalares fijos \( \alpha, \beta, \gamma,
+          \delta \):
+        </p>
+        <p class="math-block">
+          \[ T \left( \begin{bmatrix} x \\ y \end{bmatrix} \right) =
+          \begin{bmatrix} \alpha x + \beta y \\ \gamma x + \delta y
+          \end{bmatrix} \]
+        </p>
+
+        <div class="demostracion">
+          <h3>Demostración de Preservación de Operaciones</h3>
+          <p>
+            Para demostrar que es lineal, tomamos los vectores \( \vec{u} =
+            \begin{bmatrix} x_1 \\ y_1 \end{bmatrix} \) y \( \vec{v} =
+            \begin{bmatrix} x_2 \\ y_2 \end{bmatrix} \) y un escalar \( c \):
+          </p>
+          <p><strong>1. Preservación de la Suma:</strong></p>
+          <p class="math-block">
+            \[ T(\vec{u} + \vec{v}) = T \left( \begin{bmatrix} x_1 + x_2 \\ y_1
+            + y_2 \end{bmatrix} \right) = \begin{bmatrix} \alpha(x_1+x_2) +
+            \beta(y_1+y_2) \\ \gamma(x_1+x_2) + \delta(y_1+y_2) \end{bmatrix} =
+            T(\vec{u}) + T(\vec{v}) \]
+          </p>
+          <p><strong>2. Preservación del Producto por un Escalar:</strong></p>
+          <p class="math-block">
+            \[ T(c\vec{u}) = T \left( \begin{bmatrix} cx_1 \\ cy_1 \end{bmatrix}
+            \right) = \begin{bmatrix} \alpha(cx_1) + \beta(cy_1) \\ \gamma(cx_1)
+            + \delta(cy_1) \end{bmatrix} = c \begin{bmatrix} \alpha x_1 + \beta
+            y_1 \\ \gamma x_1 + \delta y_1 \end{bmatrix} = cT(\vec{u}) \]
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Cambio de Base (Matriz de Transición)</h2>
+        <p>
+          Sean \( \alpha \) y \( \beta \) dos bases diferentes para un espacio
+          vectorial \( V \). La matriz de transición (o cambio de base) de \(
+          \alpha \) a \( \beta \), denotada como \( P_{\beta \leftarrow \alpha}
+          \), nos permite reescribir las coordenadas de cualquier vector \(
+          \vec{v} \).
+        </p>
+
+        <div class="demostracion">
+          <h3>Ecuación de Cambio de Coordenadas:</h3>
+          <p class="math-block">
+            \[ [\vec{v}]_\beta = P_{\beta \leftarrow \alpha} [\vec{v}]_\alpha \]
+          </p>
+
+          <h3>Construcción de la Matriz de Transición:</h3>
+          <p>
+            Las columnas de la matriz \( P_{\beta \leftarrow \alpha} \) son los
+            vectores de la base antigua \( \alpha \) expresados como
+            combinaciones lineales de los vectores de la base nueva \( \beta \):
+          </p>
+          <p class="math-block">
+            \[ P_{\beta \leftarrow \alpha} = \begin{bmatrix} [\vec{u}_1]_\beta &
+            [\vec{u}_2]_\beta & \cdots & [\vec{u}_n]_\beta \end{bmatrix} \]
+          </p>
+        </div>
+
+        <div class="demostracion">
+          <h3>Cambio de Base en Transformaciones Lineales</h3>
+          <p>
+            Si conocemos la matriz de una transformación \( T \) relativa a la
+            base \( \alpha \), denotada como \( [T]_\alpha \), podemos encontrar
+            la matriz de \( T \) relativa a la base \( \beta \) usando la matriz
+            de transición \( P = P_{\beta \leftarrow \alpha} \):
+          </p>
+          <p class="math-block">\[ [T]_\beta = P [T]_\alpha P^{-1} \]</p>
+          <p>
+            Esta es la base teórica de los diagramas conmutativos que relacionan
+            espacios isomórficos.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
